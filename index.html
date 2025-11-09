@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TextFinder — Text Search Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header (закріплений, напівпрозорий) -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="brand" aria-hidden="true">
+        <strong>Text<span>Finder</span></strong>
+      </div>
+      <button id="themeToggle" class="icon-btn" aria-pressed="false" aria-label="Перемкнути тему">
+        ☀️
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero (заголовок + підзаголовок англійською) -->
+  <section class="hero" role="region" aria-label="Introduction">
+    <h1>Пошук заданого текстового фрагменту</h1>
+    <p class="lead">
+        Знайдіть конкретні фрагменти тексту у вашому контенті та відкрийте для себе всі речення, що містять ваші пошукові терміни.
+    </p>
+  </section>
+
+  <!-- Main -->
+  <main class="main" id="main" role="main">
+    <!-- Controls (завантаження прикладу, очистити текст) -->
+    <div class="controls" role="region" aria-label="Controls">
+      <button id="loadSample" class="btn">Завантажити приклад</button>
+      <button id="clearText" class="btn ghost">Очистити текст</button>
+    </div>
+
+    <!-- Statistics -->
+    <section class="stats" role="status" aria-live="polite">
+      <div class="stat">
+        <div class="stat-value" id="wordCount">0</div>
+        <div class="stat-label">Слів</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="charCount">0</div>
+        <div class="stat-label">Символів</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="sentenceCount">0</div>
+        <div class="stat-label">Речень</div>
+      </div>
+    </section>
+
+    <!-- Search bar (під заголовком) -->
+    <section class="search" role="search" aria-label="Search">
+      <label for="query" class="visually-hidden">Пошуковий фрагмент</label>
+      <input id="query" class="search-input" type="text" placeholder="🔍 Введіть фрагмент для пошуку..." />
+      <button id="searchBtn" class="btn primary">Пошук</button>
+    </section>
+
+    <!-- Content: ліворуч текст, праворуч результати -->
+    <section class="content" aria-label="Editor and results">
+      <div class="panel editor">
+        <h3>Вхідний текст</h3>
+        <label for="textInput" class="visually-hidden">Введіть текст для аналізу</label>
+        <textarea id="textInput" placeholder="Вставте або введіть текст тут..." aria-label="Вхідний текст"></textarea>
+      </div>
+
+      <div class="panel results">
+        <h3>Результати пошуку</h3>
+        <div id="results" class="results-list" aria-live="polite" aria-atomic="false">
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <small>© 2025 TextFinder</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
